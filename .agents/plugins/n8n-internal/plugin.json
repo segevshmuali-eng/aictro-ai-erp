@@ -1,0 +1,6 @@
+{
+  "name": "n8n-internal",
+  "displayName": "n8n Internal App Systems",
+  "description": "Workspace-scoped n8n MCP connection for the internal app systems in final_project.",
+  "version": "1.0.0"
+}
