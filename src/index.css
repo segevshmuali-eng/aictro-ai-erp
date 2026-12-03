@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+:root {
+  --color-white: #ffffff;
+  --color-off-white: #f9f9f9;
+  --color-charcoal-100: #f7f7f7;
+  --color-warm-gray: #f9f9f7;
+  --color-salt: #f2f2f2;
+  --color-charcoal-50: #eeeeee;
+  --color-charcoal-200: #e6e7e6;
+  --color-charcoal-300: #d5d6d6;
+  --color-charcoal-500: #7a7d7b;
+  --color-charcoal-600: #697071;
+  --color-light-charcoal: #595d5a;
+  --color-charcoal: #434c4e;
+  --color-kale: #28724f;
+  --color-kale-dark: #1f5b3f;
+  --color-kale-200: #f1f8f3;
+  --color-kale-300: #bed5ca;
+  --color-berry: #c14e7c;
+  --color-terracotta: #b4532a;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+    font-family: "Heebo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--color-charcoal);
+    background-color: var(--color-white);
+  }
+
+  body {
+    margin: 0;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-editorial {
+  font-family: "Frank Ruhl Libre", Cambria, Georgia, serif;
+  font-weight: 500;
+}
+
+.font-ui {
+  font-family: "Heebo", system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums-il {
+  font-variant-numeric: tabular-nums;
+}
+
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* Sharp Architectural Buttons (0px edges) */
+.btn-nama {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: 0px;
+  border: 1.5px solid var(--color-charcoal);
+  background-color: transparent;
+  color: var(--color-charcoal);
+  padding: 0.875rem 2rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-nama:hover:not(:disabled) {
+  background-color: var(--color-kale);
+  border-color: var(--color-kale);
+  color: var(--color-white);
+}
+
+.btn-nama:disabled {
+  background-color: var(--color-salt);
+  border-color: var(--color-charcoal-200);
+  color: var(--color-charcoal-500);
+  cursor: not-allowed;
+}
+
+.btn-nama-kale {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: 0px;
+  border: 1.5px solid var(--color-kale);
+  background-color: var(--color-kale);
+  color: var(--color-white);
+  padding: 0.875rem 2rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-nama-kale:hover:not(:disabled) {
+  background-color: var(--color-kale-dark);
+  border-color: var(--color-kale-dark);
+}
+
+.btn-nama-kale:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-link-nama {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  cursor: pointer;
+  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-link-nama:hover {
+  color: var(--color-kale);
+}
+
+/* Container matching Namawell's 1728px editorial grid */
+.nama-container {
+  max-width: 1728px;
+  margin-inline: auto;
+  padding-inline: 1.1875rem;
+}
+
+@media (min-width: 768px) {
+  .nama-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nama-container {
+    padding-inline: 2.25rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .nama-container {
+    padding-inline: 3.125rem;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

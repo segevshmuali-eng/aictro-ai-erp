@@ -1,0 +1,12 @@
+# Local plugin credentials
+.agents/plugins/n8n-internal/mcp_config.json
+
+# Dependencies and build output
+node_modules/
+dist/
+*.log
+
+# Local environment overrides
+.env
+.env.local
+.DS_Store
