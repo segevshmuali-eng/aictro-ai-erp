@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 
 const LOCAL_PRODUCT_IMAGES = {
-  'APL-IP16P-256': '/images/products/APL-IP16P-256.jpg',
-  'SAM-S25U-512': '/images/products/SAM-S25U-512.jpg',
-  'LEN-X1C-G12': '/images/products/LEN-X1C-G12.jpg',
-  'SNY-XM5-BLK': '/images/products/SNY-XM5-BLK.jpg',
-  'SNY-A6700-KIT': '/images/products/SNY-A6700-KIT.jpg',
-  'APL-IPADAIR-M2': '/images/products/APL-IPADAIR-M2.jpg',
-  'ASU-ALLYX-1TB': '/images/products/ASU-ALLYX-1TB.jpg',
-  'APL-AW10-46': '/images/products/APL-AW10-46.jpg',
-  'TPL-XE75P-2P': '/images/products/TPL-XE75P-2P.jpg',
+  'APL-IP16P-256': './images/products/APL-IP16P-256.jpg',
+  'SAM-S25U-512': './images/products/SAM-S25U-512.jpg',
+  'LEN-X1C-G12': './images/products/LEN-X1C-G12.jpg',
+  'SNY-XM5-BLK': './images/products/SNY-XM5-BLK.jpg',
+  'SNY-A6700-KIT': './images/products/SNY-A6700-KIT.jpg',
+  'APL-IPADAIR-M2': './images/products/APL-IPADAIR-M2.jpg',
+  'ASU-ALLYX-1TB': './images/products/ASU-ALLYX-1TB.jpg',
+  'APL-AW10-46': './images/products/APL-AW10-46.jpg',
+  'TPL-XE75P-2P': './images/products/TPL-XE75P-2P.jpg',
 };
 
 function resolveProductPhoto(product) {

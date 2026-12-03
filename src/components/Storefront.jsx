@@ -284,7 +284,7 @@ export default function Storefront({
             {/* Main Store Architectural Lifestyle Background */}
             <div className="md:col-span-7 relative h-[360px] md:h-[540px] bg-[#f9f9f7] overflow-hidden group">
               <img
-                src="/images/hero-bg.jpg"
+                src="./images/hero-bg.jpg"
                 alt="סביבת העבודה והעיצוב של AIctro"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
               />
@@ -441,7 +441,7 @@ export default function Storefront({
             {/* 6-col editorial lifestyle image */}
             <div className="lg:col-span-6 relative bg-[#f7f7f7] aspect-[4/5] overflow-hidden group">
               <img
-                src="/images/editorial-bg.jpg"
+                src="./images/editorial-bg.jpg"
                 alt="סביבת שירות ומוצרי AIctro"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
               />
@@ -867,14 +867,14 @@ export default function Storefront({
             <div className="lg:col-span-7 grid grid-cols-12 gap-4 items-end">
               <div className="col-span-8 bg-[#f7f7f7] aspect-[4/3] overflow-hidden">
                 <img
-                  src="/images/hero-bg.jpg"
+                  src="./images/hero-bg.jpg"
                   alt="אולם התצוגה של AIctro"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="col-span-4 bg-[#f9f9f7] aspect-[3/4] overflow-hidden">
                 <img
-                  src="/images/editorial-bg.jpg"
+                  src="./images/editorial-bg.jpg"
                   alt="עיצוב מוקפד ב-AIctro"
                   className="w-full h-full object-cover"
                 />
