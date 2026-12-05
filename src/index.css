@@ -39,8 +39,9 @@
 }
 
 .font-editorial {
-  font-family: "Frank Ruhl Libre", Cambria, Georgia, serif;
+  font-family: "Bricolage Grotesque", "Rubik", "Heebo", system-ui, -apple-system, sans-serif;
   font-weight: 500;
+  letter-spacing: -0.025em;
 }
 
 .font-ui {
