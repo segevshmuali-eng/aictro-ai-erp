@@ -6,6 +6,7 @@ import EdenChatWidget from './components/EdenChatWidget';
 import ManagerLogin from './components/ManagerLogin';
 import ManagerPortal from './components/ManagerPortal';
 import { listTable } from './services/n8nApi';
+import { FALLBACK_PRODUCTS } from './config/catalogFallback';
 
 const MANAGER_SESSION_KEY = 'ai_el_manager_2fa_session';
 
@@ -30,23 +31,28 @@ export default function App() {
     }
   });
 
-  // Load live Products catalog from n8n -> Airtable
+  // Load live Products catalog from n8n -> Airtable (graceful fallback if n8n quota/network fails)
   useEffect(() => {
     let active = true;
+    const applyCatalogRows = (rows) => {
+      if (!active) return;
+      const effectiveRows = Array.isArray(rows) && rows.length > 0 ? rows : FALLBACK_PRODUCTS;
+      setProducts(effectiveRows);
+      // Check deep-link product ID from order emails (#product=rec...)
+      const match = window.location.hash.match(/^#product=(.+)$/);
+      if (match) {
+        const target = effectiveRows.find((r) => r.id === decodeURIComponent(match[1]));
+        if (target) setActiveProduct(target);
+      }
+    };
+
     setLoadingProducts(true);
     listTable('Products')
       .then((rows) => {
-        if (!active) return;
-        setProducts(rows);
-        // Check deep-link product ID from order emails (#product=rec...)
-        const match = window.location.hash.match(/^#product=(.+)$/);
-        if (match) {
-          const target = rows.find((r) => r.id === decodeURIComponent(match[1]));
-          if (target) setActiveProduct(target);
-        }
+        applyCatalogRows(rows);
       })
       .catch(() => {
-        if (active) setProducts([]);
+        applyCatalogRows(FALLBACK_PRODUCTS);
       })
       .finally(() => {
         if (active) setLoadingProducts(false);
