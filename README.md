@@ -2,9 +2,9 @@
 
 <img src="./public/images/aictro-logo.jpg" alt="AIctro Logo" width="84" />
 
-# AIctro — חנות אלקטרוניקה דיגיטלית ומערכת AI-ERP עסקית
+# מערכת AI-ERP וחנות אלקטרוניקה דיגיטלית מבית AIctro
 
-**מערכת מסחר וניהול עסקית מלאה (Full-Stack AI-ERP) בעברית מלאה וביישור RTL**, המשלבת חנות לקוחות מודרנית ב-**React + Tailwind CSS**, מנוע אוטומציות וסוכני AI ב-**n8n Cloud**, ומסד נתונים מרכזי יחיד ב-**Airtable**.
+**מערכת מסחר וניהול עסקית מלאה בעברית מלאה וביישור מימין לשמאל**, המשלבת חנות לקוחות מתקדמת בסביבת React, מנוע אוטומציות וסוכני בינה מלאכותית בפלטפורמת n8n ומסד נתונים מרכזי בענן של Airtable לתפעול העסק מקצה לקצה.
 
 ![React](https://img.shields.io/badge/React-18.3-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?style=flat-square&logo=vite&logoColor=white)
@@ -153,22 +153,26 @@ flowchart LR
 
 כל התקשורת בין צד הלקוח לשרת עוברת בבקשות `POST` אל ה-Webhook המרכזי של `n8n` במבנה JSON אחיד:
 
+<div dir="ltr">
+
 ```json
-// שליפת רשומות מטבלה (אופציונלי: filterByFormula)
+// Fetch table records (optional: filterByFormula)
 { "action": "list", "table": "Products" }
 
-// יצירה או עדכון של רשומה
-{ "action": "create", "table": "Tasks", "payload": { "Title": "בדיקת מלאי", "Priority": "High" } }
+// Create or update a record
+{ "action": "create", "table": "Tasks", "payload": { "Title": "Inventory check", "Priority": "High" } }
 { "action": "update", "table": "Products", "recordId": "recXXXX", "payload": { "StockQuantity": 12 } }
 
-// מחיקת רשומה
+// Delete a record
 { "action": "delete", "table": "Products", "recordId": "recXXXX" }
 
-// אימות דו-שלבי (2FA) וצ'אט יועצת עסקית
+// 2FA Email OTP & Neta Manager Chat
 { "action": "send_otp", "phone": "050-0000000" }
 { "action": "verify_otp", "phone": "050-0000000", "code": "123456" }
-{ "action": "chat", "role": "manager", "message": "מה מצב החשבוניות הפתוחות החודש?", "sessionId": "manager-portal" }
+{ "action": "chat", "role": "manager", "message": "What are the open invoices this month?", "sessionId": "manager-portal" }
 ```
+
+</div>
 
 ---
 
